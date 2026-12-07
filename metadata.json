@@ -1,0 +1,6 @@
+{
+  "name": "Inside Ecobag — Maquete Industrial 3D",
+  "description": "Representação tridimensional completa, arquitetônica e interativa da fábrica Inside Ecobag com fachada externa, oito setores internos e fluxo de produção.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
