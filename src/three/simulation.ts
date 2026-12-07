@@ -908,10 +908,9 @@ export function createFactorySimulation(actors: SimulationActors): FactorySimula
   let breakCount = 0;
   let chatCooldown = 8;
 
-  // Occasional supplier truck delivery state
+  // Morning-only supplier truck delivery state
   let truckState: TruckState = 'away';
   let morningDeliveryDone = false;
-  let afternoonDeliveryDone = false;
   let truckDoorAngle = 0;
   let deliveryPending = false;
   let deliveryClaimed = false;
@@ -2588,15 +2587,9 @@ export function createFactorySimulation(actors: SimulationActors): FactorySimula
         shiftPhase === 'morning-shift' &&
         simMinutes >= 7 * 60 + 38 &&
         simMinutes <= 8 * 60 + 30;
-      const canAfternoon =
-        !afternoonDeliveryDone &&
-        shiftPhase === 'afternoon-shift' &&
-        simMinutes >= 13 * 60 + 2 &&
-        simMinutes <= 14 * 60 + 5;
 
-      if (canMorning || canAfternoon) {
-        if (canMorning) morningDeliveryDone = true;
-        else afternoonDeliveryDone = true;
+      if (canMorning) {
+        morningDeliveryDone = true;
         resetTruckAndStaging();
         truckDoorAngle = 0;
         actors.truck.rearDoorL.rotation.y = 0;
@@ -2773,7 +2766,6 @@ export function createFactorySimulation(actors: SimulationActors): FactorySimula
       simMinutes = 6 * 60 + 58;
       shiftPhase = 'pre-open';
       morningDeliveryDone = false;
-      afternoonDeliveryDone = false;
       setCartBoxesCount(0);
       resetTruckAndStaging();
       workers.forEach((w) => {
